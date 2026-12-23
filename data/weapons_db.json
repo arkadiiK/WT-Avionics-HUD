@@ -68,6 +68,14 @@
           "DL"
         ]
       },
+      "AIM-132": {
+        "weight_kg": 88.91,
+        "drag_kgf": 0.015,
+        "guidance": [
+          "IR",
+          "IOG"
+        ]
+      },
       "AIM-4F Super Falcon": {
         "weight_kg": 68.92,
         "drag_kgf": 0.018,
@@ -265,6 +273,24 @@
           "IR"
         ]
       },
+      "AIM-9X Block II": {
+        "weight_kg": 85.28,
+        "drag_kgf": 0.015,
+        "guidance": [
+          "IR",
+          "IOG",
+          "GNSS",
+          "DL"
+        ]
+      },
+      "AIM-2000 IRIS-T": {
+        "weight_kg": 87.4,
+        "drag_kgf": 0.015,
+        "guidance": [
+          "IR",
+          "IOG"
+        ]
+      },
       "Aspide-1A": {
         "weight_kg": 230.0,
         "drag_kgf": 0.018,
@@ -413,6 +439,15 @@
           "SARH"
         ]
       },
+      "MICA-IR": {
+        "weight_kg": 112,
+        "drag_kgf": 0.018,
+        "guidance": [
+          "IR",
+          "IOG",
+          "DL"
+        ]
+      },
       "MICA-EM": {
         "weight_kg": 112.0,
         "drag_kgf": 0.018,
@@ -420,6 +455,13 @@
           "ARH",
           "IOG",
           "DL"
+        ]
+      },
+      "PL-10": {
+        "weight_kg": 105,
+        "drag_kgf": 0.015,
+        "guidance": [
+          "IR"
         ]
       },
       "PL-12": {
@@ -495,6 +537,21 @@
         "drag_kgf": 0.018,
         "guidance": [
           "IR"
+        ]
+      },
+      "Python 4": {
+        "weight_kg": 103.6,
+        "drag_kgf": 0.018,
+        "guidance": [
+          "IR"
+        ]
+      },
+      "Python 5": {
+        "weight_kg": 105.0,
+        "drag_kgf": 0.018,
+        "guidance": [
+          "IR",
+          "IOG"
         ]
       },
       "R-13M1": {
@@ -661,6 +718,22 @@
           "IR"
         ]
       },
+      "R-74M": {
+        "weight_kg": 106,
+        "drag_kgf": 0.015,
+        "guidance": [
+          "IR"
+        ]
+      },
+      "R-74M2": {
+        "weight_Kg": 117,
+        "drag_kgf": 0.015,
+        "guidance": [
+          "IR",
+          "IOG",
+          "DL"
+        ]
+      },
       "R-77": {
         "weight_kg": 175.0,
         "drag_kgf": 0.018,
@@ -717,6 +790,14 @@
           "IR"
         ]
       },
+      "RB 98": {
+        "weight_kg": 87.4,
+        "drag_kgf": 0.015,
+        "guidance":[
+          "IR",
+          "IOG"
+        ]
+      },
       "RB 99": {
         "weight_kg": 147.87,
         "drag_kgf": 0.018,
@@ -759,6 +840,22 @@
         "drag_kgf": 0.018,
         "guidance": [
           "ARH",
+          "IOG",
+          "DL"
+        ]
+      },
+      "RVV-MD": {
+        "weight_kg": 106,
+        "drag_kgf": 0.015,
+        "guidance": [
+          "IR"
+        ]
+      },
+      "RVV-MD2": {
+        "weight_kg": 117,
+        "drag_kgf": 0.015,
+        "guidance": [
+          "IR",
           "IOG",
           "DL"
         ]
@@ -931,6 +1028,26 @@
         "guidance": [
           "ARH",
           "IOG"
+        ]
+      },
+      "Kh-59MK2": {
+        "weight_kg": 770,
+        "drag_kgf": 0.025,
+        "guidance": [
+          "IR",
+          "IOG",
+          "GNSS",
+          "MITL"
+        ]
+      },
+      "Kh-59MK2 cluster": {
+        "weight_kg": 770,
+        "drag_kgf": 0.025,
+        "guidance": [
+          "IR",
+          "IOG",
+          "GNSS",
+          "MITL"
         ]
       },
       "Kh-59MKE": {
@@ -1146,11 +1263,32 @@
           "GNSS"
         ]
       },
+      "EV-24-A1": {
+        "weight_kg": 255,
+        "drag_kgf": 0.011,
+        "guidance": [
+          "SACLOS"
+        ]
+      },
       "Flz Lwf LB 82": {
         "weight_kg": 210.47,
         "drag_kgf": 0.0035,
         "guidance": [
           "TV"
+        ]
+      },
+      "GB6A cluster": {
+        "weight_kg": 500,
+        "drag_kgf": 0.025,
+        "guidance": [
+          "GNSS"
+        ]
+      },
+      "GB6A": {
+        "weight_kg": 500,
+        "drag_kgf": 0.025,
+        "guidance": [
+          "GNSS"
         ]
       },
       "KD-88": {
@@ -1277,6 +1415,30 @@
           "SACLOS"
         ]
       },
+      "Kh-69": {
+        "weight_kg": 770,
+        "drag_kgf": 0.025,
+        "guidance": [
+          "GNSS"
+        ]
+      },
+      "Kh-69 cluster": {
+        "weight_kg": 770,
+        "drag_kgf": 0.025,
+        "guidance": [
+          "GNSS"
+        ]
+      },
+      "Kosava 3 TM": {
+        "weight_kg": 454,
+        "drag_kgf": 0.025,
+        "guidance": [
+          "TV",
+          "IOG",
+          "GNSS",
+          "MITL"
+        ]
+      },
       "RB 75": {
         "weight_kg": 210.47,
         "drag_kgf": 0.0035,
@@ -1312,11 +1474,34 @@
           "Laser"
         ]
       },
+      "VRVZ-240": {
+        "weight_kg": 257,
+        "drag_kgf": 0.011,
+        "guidance": [
+          "TV"
+        ]
+      },
       "AGM-154A1 JSOW": {
         "weight_kg": 497.0,
         "drag_kgf": 0.0257,
         "guidance": [
           "GNSS"
+        ]
+      },
+      "AGM-154A JSOW cluster": {
+        "weight": 483,
+        "frag_kgf": 0.017,
+        "guidance": [
+          "GNSS"
+        ]
+      },
+      "AGM-154C1 JSOW": {
+        "weight_kg": 497,
+        "drag_kgf": 0.017,
+        "guidance": [
+          "IR",
+          "IOG",
+          "MITL"
         ]
       },
       "9K127 Vikhir": {
@@ -1544,6 +1729,10 @@
         "weight_kg": 140.0,
         "drag_kgf": 0.04
       },
+      "100 kg FAB-100 M80": {
+        "weight_kg": 119.5,
+        "drag_kgf": 0.0257
+      },
       "100 kg FAB-100M": {
         "weight_kg": 103.5,
         "drag_kgf": 0.04
@@ -1675,6 +1864,10 @@
       "250 kg BA-250": {
         "weight_kg": 250.0,
         "drag_kgf": 0.07
+      },
+      "250 kg FAB-250 M79": {
+        "weight_kg": 240,
+        "drag_kgf": 0.0257
       },
       "250 kg FAB-250M-46": {
         "weight_kg": 252.2,
@@ -1968,7 +2161,7 @@
         "weight_kg": 277,
         "drag_kgf": 0.097
       },
-      "BLG-66": {
+      "BLG66": {
         "weight_kg": 305,
         "drag_kgf": 0.097
       },
@@ -1982,6 +2175,10 @@
       },
       "250 kg 250-3 cluster": {
         "weight_kg": 277,
+        "drag_kgf": 0.097
+      },
+      "Mk 20 Rockeye": {
+        "weight_kg": 222.26,
         "drag_kgf": 0.097
       },
       "CBU-58/B": {
@@ -2000,6 +2197,13 @@
     "GUIDED_BOMBS": {
       "500 kg FAB-500M-62 UMPK": {
         "weight_kg": 560.0,
+        "drag_kgf": 0.0257,
+        "guidance": [
+          "GNSS"
+        ]
+      },
+      "500 kg RBK-500M-62 UMPK": {
+        "weight_kg": 560,
         "drag_kgf": 0.0257,
         "guidance": [
           "GNSS"
@@ -2080,6 +2284,13 @@
         "guidance": [
           "Laser",
           "IOG",
+          "GNSS"
+        ]
+      },
+      "FAB-250 PGB": {
+        "weight_kg": 290,
+        "drag_kgf": 0.0257,
+        "guidance": [
           "GNSS"
         ]
       },
@@ -2280,6 +2491,20 @@
           "TV"
         ]
       },
+      "GROM": {
+        "weight_kg": 330,
+        "drag_kgf": 0.025,
+        "guidance": [
+          "SACLOS"
+        ]
+      },
+      "GROM-B": {
+        "weight_kg": 280,
+        "drag_kgf": 0.0035,
+        "guidance": [
+          "TV"
+        ]
+      },
       "Grom-2": {
         "weight_kg": 598.0,
         "drag_kgf": 0.0257,
@@ -2386,6 +2611,13 @@
       },
       "KAB-500LG-E": {
         "weight_kg": 560.0,
+        "drag_kgf": 0.0257,
+        "guidance": [
+          "Laser"
+        ]
+      },
+      "KAB-500L-K": {
+        "weight_kg": 525,
         "drag_kgf": 0.0257,
         "guidance": [
           "Laser"
@@ -2846,11 +3078,23 @@
         "rocket_id": "Oerlikon",
         "is_pod": false
       },
+      "x4 SALGR M-16D": {
+        "weight_kg": 228,
+        "drag_kgf": 0.005,
+        "rocket_id": "SALGR M-16D",
+        "is_pod": true
+      },
       "x4 HVAR": {
         "weight_kg": 251.2,
         "drag_kgf": 0.036,
         "rocket_id": "HVAR",
         "is_pod": false
+      },
+      "x4 M80": {
+        "weight_kg": 295.8,
+        "drag_kgf": 0.386,
+        "rocket_id": "M80",
+        "is_pod": true
       },
       "x4 m/56D": {
         "weight_kg": 164.0,
@@ -3452,6 +3696,10 @@
         "weight_kg": 401.4,
         "drag_kgf": 0.07
       },
+      "PLAB-350 M73": {
+        "weight_kg": 345,
+        "drag_kgf": 0.07
+      },
       "SECAN 63": {
         "weight_kg": 420.0,
         "drag_kgf": 0.07
@@ -3765,6 +4013,10 @@
         "weight_kg": 37.6,
         "drag_kgf": 0.016
       },
+      "M80": {
+        "weight_kg": 52.7,
+        "drag_kgf": 0.015
+      },
       "Nasser 240": {
         "weight_kg": 235.0,
         "drag_kgf": 0.011
@@ -3812,6 +4064,10 @@
       "Wfr.Gr.21": {
         "weight_kg": 112.0,
         "drag_kgf": 0.067
+      },
+      "SALGR M-16D": {
+        "weight_kgf": 57,
+        "drag_kgf": 0
       },
       "S-13OF": {
         "weight_kg": 69.0,
@@ -4092,6 +4348,10 @@
       },
       "25mm ADEN 25": {
         "rof_rps": 30.83
+      },
+      "25mm GAU-22/A": {
+        "rof_rps": 55.0,
+        "shootingCharge": 5.5
       },
       "30mm ADEN": {
         "rof_rps": 20
