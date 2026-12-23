@@ -15,13 +15,14 @@ from PySide6.QtWidgets import (
     QLineEdit, QInputDialog, QMessageBox
 )
 from PySide6.QtCore import Qt, QSize
-from PySide6.QtGui import QIcon, QPixmap, QIntValidator
+from PySide6.QtGui import QIcon, QPixmap, QIntValidator, QPainter
 
 
 class PresetManagerDialog(QDialog):
     """
     Sub-dialog for managing existing user presets (loading, setting as main, or deleting).
     """
+
     def __init__(self, presets_dict, main_preset_name=None, parent=None):
         super().__init__(parent)
         self.setWindowTitle("My Presets")
@@ -100,6 +101,7 @@ class PresetsWindow(QDialog):
     Main dialog window for exploring available aircraft, filtering by nation/rank/BR,
     and modifying the payload configurations for each pylon.
     """
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Aircraft Presets & Weapons Loadout")
@@ -396,9 +398,36 @@ class PresetsWindow(QDialog):
         btn.setFont(font)
 
         icon = self._get_flag_icon(name)
+        placed = False
         if icon:
-            btn.setIcon(icon)
-        else:
+            dpr = self.devicePixelRatioF() or 1.0
+            target_w = round(icon_width * dpr)
+            target_h = round(icon_height * dpr)
+
+            raw_pixmap = icon.pixmap(target_w, target_h)
+            if not raw_pixmap.isNull():
+                raw_pixmap.setDevicePixelRatio(1.0)
+                scaled = raw_pixmap.scaled(
+                    target_w,
+                    target_h,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+
+                canvas = QPixmap(target_w, target_h)
+                canvas.fill(Qt.GlobalColor.transparent)
+
+                painter = QPainter(canvas)
+                x = (target_w - scaled.width()) // 2
+                y = (target_h - scaled.height()) // 2
+                painter.drawPixmap(x, y, scaled)
+                painter.end()
+
+                canvas.setDevicePixelRatio(dpr)
+                btn.setIcon(QIcon(canvas))
+                placed = True
+
+        if not placed:
             transparent_pixmap = QPixmap(icon_width, icon_height)
             transparent_pixmap.fill(Qt.transparent)
             btn.setIcon(QIcon(transparent_pixmap))
@@ -829,12 +858,27 @@ class PresetsWindow(QDialog):
         pylons = plane_data.get("pylons", {})
         self.current_pylon_combos = {}
 
+        # Read aircraft pylon count (defaults to 13) and compute symmetric layout
+        # e.g., 13 -> left: 1..6, center: 7, right: 8..13
+        #       15 -> left: 1..7, center: 8, right: 9..15
+        raw_pylon_count = plane_data.get("pylon_count", 13)
+        try:
+            pylon_count = max(1, int(raw_pylon_count))
+        except (ValueError, TypeError):
+            pylon_count = 13
+
+        has_center = (pylon_count % 2 == 1)
+        side_count = pylon_count // 2
+        center_idx = side_count + 1 if has_center else None
+        right_start_idx = center_idx + 1 if has_center else side_count + 1
+        center_row_base = max(0, (side_count - 1) // 2) * 3
+
         grid_layout = QGridLayout()
         grid_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         grid_layout.setHorizontalSpacing(40)
         grid_layout.setVerticalSpacing(4)
 
-        for pylon_idx in range(1, 14):
+        for pylon_idx in range(1, pylon_count + 1):
             str_idx = str(pylon_idx)
             weapons = pylons.get(str_idx, [])
 
@@ -858,14 +902,14 @@ class PresetsWindow(QDialog):
 
             self.current_pylon_combos[str_idx] = combo
 
-            if pylon_idx <= 6:
+            if pylon_idx <= side_count:
                 row_base = (pylon_idx - 1) * 3
                 col = 0
-            elif pylon_idx == 7:
-                row_base = 6
+            elif has_center and pylon_idx == center_idx:
+                row_base = center_row_base
                 col = 1
             else:
-                row_base = (pylon_idx - 8) * 3
+                row_base = (pylon_idx - right_start_idx) * 3
                 col = 2
 
             grid_layout.addWidget(lbl, row_base, col)
