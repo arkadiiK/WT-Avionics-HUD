@@ -106,6 +106,24 @@ class ARMCombatLogic:
             if self.current_state == WeaponState.OFF:
                 self.current_state = WeaponState.SEARCHING
 
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains an active ARM seeker state (excluding 'off')."""
+        text_lower = text.lower() if text else ""
+        if "off" in text_lower:
+            return False
+        return any(
+            token in text_lower
+            for token in ("wait", "lock", "track", "search", "seeker")
+        )
+
+    def needs_ocr_roi_check(self):
+        """Returns True when ARM is activated and waiting for initial seeker OCR text."""
+        return (
+            self.is_active
+            and (self.current_state == WeaponState.OFF)
+            and (not self.fire_requested)
+        )
+
     def tick(self):
         """
         Evaluates the current state and formats the UI response for the HUD.

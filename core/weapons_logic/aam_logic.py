@@ -64,6 +64,14 @@ class BaseGuidance:
         """Processes OCR text from the game's UI to update the seeker state."""
         pass
 
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains a valid active seeker indicator."""
+        return False
+
+    def needs_ocr_roi_check(self):
+        """Returns True when the guidance strategy is actively awaiting initial OCR text."""
+        return False
+
     def tick(self, current_time):
         """Periodic logic update for timeouts or state transitions."""
         pass
@@ -150,6 +158,18 @@ class IRGuidance(BaseGuidance):
                 self.current_state = WeaponState.LOCKED
                 self.state_end_time = current_time + self.STAGE_TIMEOUT
 
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains an active IR seeker state."""
+        normalized_text = text.replace(": ", ":")
+        return any(
+            token in normalized_text
+            for token in ("seeker:on", "seeker:searching", "seeker:tracking")
+        )
+
+    def needs_ocr_roi_check(self):
+        """Returns True once IR seeker activation was pressed and state is still OFF."""
+        return (not self.awaiting_user_activation) and (self.current_state == WeaponState.OFF)
+
     def tick(self, current_time):
         """Handles automatic timeout if any single stage takes too long."""
         if not self.awaiting_user_activation and self.state_end_time > 0.0:
@@ -216,6 +236,17 @@ class RadarGuidance(BaseGuidance):
             self.radar_lock_start_time = 0.0
             self.pending_radar_check_time = 0.0
             self.awaiting_user_activation = True
+
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains an active radar seeker state."""
+        return any(
+            token in text
+            for token in ("seeker: on", "trk", "lock", "tracking")
+        )
+
+    def needs_ocr_roi_check(self):
+        """Returns True once radar activation was pressed and state is still OFF."""
+        return (not self.awaiting_user_activation) and (self.current_state == WeaponState.OFF)
 
     def tick(self, current_time):
         """Manages radar state transitions based on time elapsed since lock."""
@@ -303,6 +334,15 @@ class AAMCombatLogic:
         text_lower = text.lower() if text else ""
         current_time = time.time()
         self.active_strategy.update_ocr_text(text_lower, current_time, self.last_fire_press_time)
+
+    def is_valid_ocr_text(self, text):
+        """Checks whether OCR text contains a valid state for the active guidance mode."""
+        text_lower = text.lower() if text else ""
+        return self.active_strategy.is_valid_ocr_text(text_lower)
+
+    def needs_ocr_roi_check(self):
+        """Returns True if the active guidance mode is currently awaiting initial OCR text."""
+        return self.active_strategy.needs_ocr_roi_check()
 
     def tick(self):
         """

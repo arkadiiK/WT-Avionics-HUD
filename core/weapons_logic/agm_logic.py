@@ -34,6 +34,14 @@ class BaseAGMGuidance:
         """Processes OCR text data from the game display."""
         pass
 
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains a valid active seeker indicator."""
+        return False
+
+    def needs_ocr_roi_check(self):
+        """Returns True when the guidance strategy is actively awaiting initial OCR text."""
+        return False
+
     def tick(self, current_time):
         """Periodic logic update for state timeouts."""
         pass
@@ -97,6 +105,19 @@ class TV_IR_Guidance(BaseAGMGuidance):
             self.has_tracking = False
             self.fire_intention_time = 0.0
 
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains an active TV/IR seeker state."""
+        return any(
+            token in text
+            for token in ("tracking", "searching", "waiting", "seeker: on")
+        )
+
+    def needs_ocr_roi_check(self):
+        """Returns True when TV/IR seeker is OFF and outside the post-launch ignore window."""
+        return (time.time() >= self.ignore_ocr_until) and (
+            self.current_state == WeaponState.OFF
+        )
+
     def tick(self, current_time):
         """Placeholder for periodic TV/IR ticks."""
         pass
@@ -151,6 +172,16 @@ class LaserGuidance(BaseAGMGuidance):
         elif "off" in text:
             self.laser_active = False
             self.current_state = WeaponState.OFF
+
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains an active laser guidance state."""
+        return any(token in text for token in ("searching", "waiting"))
+
+    def needs_ocr_roi_check(self):
+        """Returns True when laser guidance is OFF and outside the post-launch ignore window."""
+        return (time.time() >= self.ignore_ocr_until) and (
+            self.current_state == WeaponState.OFF
+        )
 
     def tick(self, current_time):
         """Placeholder for periodic laser ticks."""
@@ -221,6 +252,15 @@ class AGMCombatLogic:
         self.active_strategy.update_ocr_text(
             text_lower, current_time, self.last_fire_press_time
         )
+
+    def is_valid_ocr_text(self, text):
+        """Checks whether OCR text contains a valid state for the active guidance mode."""
+        text_lower = text.lower() if text else ""
+        return self.active_strategy.is_valid_ocr_text(text_lower)
+
+    def needs_ocr_roi_check(self):
+        """Returns True if the active guidance mode is currently awaiting initial OCR text."""
+        return self.active_strategy.needs_ocr_roi_check()
 
     def tick(self):
         """
