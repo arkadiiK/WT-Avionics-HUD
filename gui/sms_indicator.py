@@ -29,7 +29,8 @@ class SMSIndicator:
 
     def draw(self, painter: QPainter, center_x: float, center_y: float, active_loadout: dict,
              selected_weapon: str = None, seeker_state: dict = None, global_blink: bool = True,
-             active_pylons=None, fuel_mass=None, fuel_time_sec=None, flares=None, chaff=None):
+             active_pylons=None, fuel_mass=None, fuel_time_sec=None, flares=None, chaff=None,
+             pylon_count: int = 13):
         """
         Main rendering routine for the SMS block.
 
@@ -44,6 +45,7 @@ class SMSIndicator:
             fuel_mass (float, optional): Remaining fuel in kg.
             fuel_time_sec (float, optional): Calculated fuel time remaining.
             flares, chaff (int, optional): Current countermeasure counts.
+            pylon_count (int, optional): Total physical pylons for the aircraft (defaults to 13).
         """
         has_fuel = fuel_mass is not None and fuel_time_sec is not None
         has_cm = flares is not None or chaff is not None
@@ -185,6 +187,15 @@ class SMSIndicator:
                 else:
                     painter.drawText(text_x, text_y_base, display_name)
 
+            # Compute symmetric pylon layout from total pylon count
+            # e.g., 13 -> left: 1..6, center: 7, right: 8..13
+            #       15 -> left: 1..7, center: 8, right: 9..15
+            safe_pylon_count = max(1, int(pylon_count))
+            has_center = (safe_pylon_count % 2 == 1)
+            side_count = safe_pylon_count // 2
+            center_idx = side_count + 1 if has_center else None
+            right_start_idx = center_idx + 1 if has_center else side_count + 1
+
             left_pylons = {}
             right_pylons = {}
             center_pylon = None
@@ -197,29 +208,30 @@ class SMSIndicator:
                     continue
 
                 idx = int(p_str)
-                if 1 <= idx <= 6:
+                if 1 <= idx <= side_count:
                     left_pylons[idx] = weapon
-                elif idx == 7:
+                elif has_center and idx == center_idx:
                     center_pylon = weapon
-                elif idx >= 8:
+                elif idx >= right_start_idx:
                     right_pylons[idx] = weapon
 
             # Distribute left wing pylons
+            left_span = float(side_count - 1)
             for idx, weapon in left_pylons.items():
-                t = (idx - 1) / 5.0
+                t = (idx - 1) / left_span if left_span > 0 else 0.0
                 px = tip_left.x() + (c_left.x() - tip_left.x()) * t
                 py = tip_left.y() + (c_left.y() - tip_left.y()) * t
                 draw_pylon(px, py, weapon, pylon_idx=idx)
 
             # Draw centerline pylon
-            if center_pylon:
-                draw_pylon(center_x, center_y, center_pylon, pylon_idx=7, is_center=True)
+            if center_pylon is not None and center_idx is not None:
+                draw_pylon(center_x, center_y, center_pylon, pylon_idx=center_idx, is_center=True)
 
-            # Distribute right wing pylons
+            # Distribute right wing pylons using fixed wing span so pylons don't jump when empty
+            max_right_idx = max(safe_pylon_count, max(right_pylons.keys())) if right_pylons else safe_pylon_count
+            right_span = float(max_right_idx - right_start_idx)
             for idx, weapon in right_pylons.items():
-                max_right = max(13, max(right_pylons.keys()) if right_pylons else 13)
-                t = (idx - 8) / float(max_right - 8)
-
+                t = (idx - right_start_idx) / right_span if right_span > 0 else 0.0
                 px = c_right.x() + (tip_right.x() - c_right.x()) * t
                 py = c_right.y() + (tip_right.y() - c_right.y()) * t
                 draw_pylon(px, py, weapon, pylon_idx=idx)
