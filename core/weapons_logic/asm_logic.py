@@ -33,6 +33,14 @@ class BaseASMLogic:
         """Processes OCR text data from the game display."""
         pass
 
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains a valid active seeker indicator."""
+        return False
+
+    def needs_ocr_roi_check(self):
+        """Returns True when the guidance strategy is actively awaiting initial OCR text."""
+        return False
+
     def tick(self, current_time):
         """Periodic logic update for state timeouts."""
         pass
@@ -75,6 +83,17 @@ class IR_ASM_Guidance(BaseASMLogic):
 
             self.current_state = WeaponState.OFF
             self.was_locked = False
+
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains an active IR ASM seeker state."""
+        return any(
+            token in text
+            for token in ("tracking", "searching", "waiting", "seeker: on")
+        )
+
+    def needs_ocr_roi_check(self):
+        """Returns True when IR ASM seeker state is still OFF."""
+        return self.current_state == WeaponState.OFF
 
     def tick(self, current_time):
         """Placeholder for periodic IR ticks."""
@@ -137,6 +156,14 @@ class ARH_ASM_Guidance(BaseASMLogic):
                 self.current_state = WeaponState.OFF
                 print("[INFO] [ASM] ARH Lock LOST ('off' detected).")
 
+    def is_valid_ocr_text(self, text):
+        """Returns True if OCR text contains an active ARH ASM seeker state."""
+        return any(token in text for token in ("seeker: on", "tracking"))
+
+    def needs_ocr_roi_check(self):
+        """Returns True once ARH lock is requested and state is still OFF."""
+        return self.is_activating and (self.current_state == WeaponState.OFF)
+
     def tick(self, current_time):
         """Handles timeouts for lock attempts."""
         # Timer check is placed in tick() to ensure it executes even if OCR is silent
@@ -195,6 +222,15 @@ class ASMCombatLogic:
         text_lower = text.lower() if text else ""
         current_time = time.time()
         self.active_strategy.update_ocr_text(text_lower, current_time, self.last_fire_press_time)
+
+    def is_valid_ocr_text(self, text):
+        """Checks whether OCR text contains a valid state for the active guidance mode."""
+        text_lower = text.lower() if text else ""
+        return self.active_strategy.is_valid_ocr_text(text_lower)
+
+    def needs_ocr_roi_check(self):
+        """Returns True if the active guidance mode is currently awaiting initial OCR text."""
+        return self.active_strategy.needs_ocr_roi_check()
 
     def tick(self):
         """
